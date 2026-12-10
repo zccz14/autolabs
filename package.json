@@ -5,15 +5,15 @@
   "type": "module",
   "packageManager": "pnpm@11.22.0",
   "scripts": {
-    "build": "vite build",
+    "build": "cf build",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.web.json --noEmit",
     "test": "vitest run",
     "check": "pnpm typecheck && pnpm test",
-    "dev": "wrangler dev --config wrangler.jsonc --port 8787",
+    "dev": "cf dev -- --port 8787",
     "preview": "vite",
-    "db:migrate:local": "wrangler d1 migrations apply autolabs --local --config wrangler.jsonc",
-    "db:migrate": "wrangler d1 migrations apply autolabs --remote --config wrangler.jsonc",
-    "deploy": "pnpm build && wrangler deploy --config wrangler.jsonc"
+    "db:migrate:local": "cf d1 migrations apply d15440ca-6a1e-4d4f-afb2-228061bffb5a --local --dir migrations",
+    "db:migrate": "cf d1 migrations apply d15440ca-6a1e-4d4f-afb2-228061bffb5a --dir migrations",
+    "deploy": "cf build && cf deploy --prebuilt"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -37,16 +37,17 @@
     "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
     "@cloudflare/workers-types": "^5.20261025.1",
     "@tailwindcss/vite": "^4.0.0",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.0",
+    "cf": "^1.0.0",
     "tailwindcss": "^4.0.0",
     "typescript": "~6.0.0",
     "vite": "^8.0.0",
-    "vitest": "^5.0.5",
-    "wrangler": "4.152.0"
+    "vitest": "^5.0.5"
   }
 }
