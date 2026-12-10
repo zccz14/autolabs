@@ -1,6 +1,6 @@
 node_modules/
 dist/
 .dev.vars
-.wrangler/
+.cloudflare/
 .local/
 *.log

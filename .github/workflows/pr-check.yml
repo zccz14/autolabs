@@ -27,6 +27,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
+      - run: pnpm exec cf build
+      - run: pnpm exec cf deploy --prebuilt --dry-run
       - name: Apply migrations on a throwaway local D1
-        run: pnpm exec wrangler d1 migrations apply autolabs --local --config wrangler.jsonc
+        run: pnpm exec cf d1 migrations apply d15440ca-6a1e-4d4f-afb2-228061bffb5a --local --dir migrations
+      - uses: actions/upload-artifact@v6
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: autolabs-build-${{ github.sha }}
+          path: .cloudflare/output/v1
+          retention-days: 7
