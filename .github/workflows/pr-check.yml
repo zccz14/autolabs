@@ -25,6 +25,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Install sutra
+        run: curl -fsSL https://github.com/zccz14/sutra/releases/download/rolling/install.sh | sh
+      - name: Check sutra contracts
+        run: PATH="$HOME/.local/bin:$PATH" sutra check
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm exec cf build
