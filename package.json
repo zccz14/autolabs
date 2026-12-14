@@ -27,7 +27,7 @@
     "cn": "^0.2.6",
     "hono": "^4.13.14",
     "jose": "^6.2.13",
-    "linkit-react-components": "^0.6.3",
+    "linkit-react-components": "^0.6.5",
     "lucide-react": "^1.42.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
